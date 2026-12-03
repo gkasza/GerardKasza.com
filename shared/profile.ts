@@ -2,7 +2,7 @@
 // and, at build time, into crawler-readable HTML, JSON-LD, llms.txt, llms-full.txt and sitemap.
 
 export const profile = {
-  updatedAt: "2026-11-23",
+  updatedAt: "2026-12-03",
   name: "Gerard Kasza",
   givenName: "Gerard",
   familyName: "Kasza",

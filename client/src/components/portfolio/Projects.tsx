@@ -223,9 +223,6 @@ const ProjectCard = forwardRef<HTMLDivElement, { project: typeof projects[0]; in
           className={`group backdrop-blur-md bg-card/60 border border-border rounded-lg overflow-hidden hover:border-primary/50 transition-all duration-300 ${hasLink ? 'cursor-pointer' : ''}`}
           data-testid={`project-card-${project.id}`}
           onClick={handleCardClick}
-          onKeyDown={hasLink ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleCardClick(); } } : undefined}
-          role={hasLink ? "link" : undefined}
-          tabIndex={hasLink ? 0 : undefined}
         >
           <div className="relative aspect-[16/9] bg-gradient-to-br from-primary/20 via-card to-neon-green/10 flex items-center justify-center overflow-hidden border-b border-border/60">
             {hasImage ? (
@@ -286,10 +283,16 @@ const ProjectCard = forwardRef<HTMLDivElement, { project: typeof projects[0]; in
             </div>
 
             {hasLink && (
-              <div className="pt-3 border-t border-border/60 flex items-center justify-between text-xs font-medium text-primary/85 group-hover:text-primary transition-colors">
+              <a
+                href={project.link as string}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="pt-3 border-t border-border/60 flex items-center justify-between text-xs font-medium text-primary/85 group-hover:text-primary hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+              >
                 <span>Visit Live Project</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </div>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
             )}
           </div>
         </motion.div>

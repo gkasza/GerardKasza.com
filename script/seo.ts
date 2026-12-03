@@ -72,10 +72,11 @@ export function buildJsonLd() {
       "@type": "Person",
       "@id": personId,
       name: profile.name,
+      alternateName: "gerardkasza",
       givenName: profile.givenName,
       familyName: profile.familyName,
       url: profile.url,
-      image: profile.image,
+      image: [profile.headshot, profile.image],
       email: `mailto:${profile.email}`,
       jobTitle: profile.headline,
       description: profile.bios.short,
@@ -187,6 +188,7 @@ function crawlerHtml() {
       .map((f) => `<article><h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p></article>`)
       .join("")}</section>`,
     `<section><h2>Contact</h2><p><a href="${esc(profile.linkedin)}" rel="me">LinkedIn</a> · <a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a></p></section>`,
+    `<footer><nav><a href="${profile.url}/privacy">Privacy Policy</a> · <a href="${profile.url}/llms.txt">llms.txt</a> · <a href="${profile.url}/llms-full.txt">llms-full.txt</a></nav></footer>`,
   ].join("");
 }
 
@@ -397,6 +399,7 @@ function retitle(html: string, title: string, desc: string) {
 
 export function privacyHtml(indexHtml: string) {
   const body = [
+    `<nav><a href="${profile.url}/">Back to ${esc(profile.name)}</a></nav>`,
     `<h1>${esc(privacy.title)}</h1>`,
     `<p>Last updated: ${esc(privacy.updated)}</p>`,
     `<p>${esc(privacy.intro)}</p>`,
@@ -412,6 +415,7 @@ export function privacyHtml(indexHtml: string) {
     .replace('href="https://gerardkasza.com/"', `href="${profile.url}/privacy"`)
     .replace('content="https://gerardkasza.com/"', `content="${profile.url}/privacy"`)
     .replace('content="profile"', 'content="website"')
+    .replace(/\s*<meta property="profile:(?:first_name|last_name)"[^>]*\/>/g, "")
     .replace(crawlerSlot, `$1${body}$2`);
 }
 
@@ -419,6 +423,8 @@ export function notFoundHtml(indexHtml: string) {
   const body = `<h1>404 Not Found</h1><p>There is no page at this address. See <a href="${profile.url}/">the homepage</a>, the <a href="${profile.url}/llms.txt">Markdown profile summary</a> or the <a href="${profile.url}/sitemap.xml">sitemap</a>.</p>`;
   return retitle(indexHtml, `Page not found | ${profile.name}`, "This page does not exist.")
     .replace(/<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex" />')
+    .replace('content="profile"', 'content="website"')
+    .replace(/\s*<meta property="profile:(?:first_name|last_name)"[^>]*\/>/g, "")
     .replace(/\s*<link rel="canonical"[^>]*>/, "")
     .replace(crawlerSlot, `$1${body}$2`);
 }
